@@ -1,0 +1,28 @@
+{
+  "artist": "Chichii",
+  "brand_voice": "mysteriös, emotional, cinematic, confident, urban, leicht anime-inspiriert",
+  "spotify_profile_url": "HIER_SPOTIFY_LINK_EINFÜGEN",
+  "songs": [
+    {
+      "title": "Canon",
+      "mood": "dark cinematic, emotional, anime trailer",
+      "target": "Spotify Streams + TikTok Sound Nutzung",
+      "best_snippet_seconds": "00:12-00:24",
+      "core_message": "Ein Song für Leute, die Schmerz in Stärke verwandeln."
+    },
+    {
+      "title": "Criminal Instinct",
+      "mood": "edgy, confident, night drive, dangerous",
+      "target": "Reels/TikTok Saves + Profilbesuche",
+      "best_snippet_seconds": "00:08-00:20",
+      "core_message": "Dunkle Energie, Selbstbewusstsein, kein Zurück."
+    },
+    {
+      "title": "Ein letztes Mal",
+      "mood": "melancholic, blues, emotional goodbye",
+      "target": "Kommentare + Spotify Streams",
+      "best_snippet_seconds": "00:15-00:27",
+      "core_message": "Für alle, die jemanden loslassen mussten."
+    }
+  ]
+}

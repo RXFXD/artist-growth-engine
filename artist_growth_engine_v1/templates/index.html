@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Chichii Growth Engine V1</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#0b0b10; color:#f5f5f5; margin:0; padding:24px; }
+    .card { background:#171722; border:1px solid #2c2c3a; border-radius:16px; padding:20px; margin-bottom:18px; }
+    input, select, button { padding:10px; border-radius:10px; border:1px solid #555; margin:4px; }
+    button, a.btn { background:#7c3cff; color:white; border:none; cursor:pointer; text-decoration:none; display:inline-block; padding:10px 14px; border-radius:10px; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { border-bottom:1px solid #2c2c3a; padding:8px; vertical-align:top; }
+    th { color:#8ee7ff; text-align:left; }
+    .muted { color:#aaa; }
+    .brand { color:#8ee7ff; }
+  </style>
+</head>
+<body>
+  <h1>🎵 Chichii Growth Engine <span class="brand">V1</span></h1>
+  <p class="muted">Daily Content Planung für TikTok, Instagram Reels und YouTube Shorts.</p>
+
+  <div class="card">
+    <h2>Kampagne generieren</h2>
+    <form method="post" action="/generate">
+      <label>Tage:</label>
+      <input type="number" name="days" value="7" min="1" max="30">
+      <label>Posts pro Tag:</label>
+      <input type="number" name="posts_per_day" value="4" min="1" max="10">
+      <label>Song optional:</label>
+      <input type="text" name="song_title" placeholder="z.B. Canon">
+      <button type="submit">Plan erzeugen</button>
+      {% if export_available %}
+        <a class="btn" href="/download">CSV downloaden</a>
+      {% endif %}
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Songs</h2>
+    <ul>
+      {% for s in config.songs %}
+      <li><b>{{ s.title }}</b> – {{ s.mood }} – Snippet: {{ s.best_snippet_seconds }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  {% if rows %}
+  <div class="card">
+    <h2>Posting Plan</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Datum</th><th>Zeit</th><th>Plattform</th><th>Song</th><th>Bucket</th><th>Hook</th><th>Caption</th><th>Video Prompt</th><th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+        <tr>
+          <td>{{ r.date }}</td>
+          <td>{{ r.time }}</td>
+          <td>{{ r.platform }}</td>
+          <td>{{ r.song }}</td>
+          <td>{{ r.content_bucket }}</td>
+          <td>{{ r.hook }}</td>
+          <td>{{ r.caption }}</td>
+          <td>{{ r.video_prompt }}</td>
+          <td>{{ r.status }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</body>
+</html>
